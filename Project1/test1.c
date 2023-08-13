@@ -1727,3 +1727,51 @@ int main()
 //    print2(&p1);
 //    return 0;
 //}
+//
+int Strlen(char* arr)
+{
+    int b = 0;
+    while (arr[b] != '\0')
+    {
+
+        b++;
+    }
+    return b - 0;
+
+}
+//int main()
+//{
+//    char arr[] = "abcdefg";
+//    int a = Strlen(arr);
+//    for (int i = a - 1; i >= 0; i--)
+//    {
+//        printf("%c", arr[i]);
+//    }
+//    return 0;
+//}
+int main()
+{
+    int k = 0;
+    while (scanf("%d", &k) != EOF)
+    {
+        char arr[] = "abcdef";
+        int a = Strlen(arr);
+        for (int i = 0; i < k; i++)
+        {
+            char c = arr[0];
+            for (int j = 0; j < a - 1; j++)
+            {
+                arr[j] = arr[j + 1];
+
+            }
+            arr[a - 1] = c;
+        }
+        for (int i = 0; i < a; i++)
+        {
+            printf("%c", arr[i]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
