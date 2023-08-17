@@ -487,6 +487,8 @@ printf("%d", sum);
 //    printf("%d", strlen ("a"));
 //
 //}
+
+//int main() 
 //{
 //    int a[10][10] = { 0 };
 //    int b, c;
@@ -1728,17 +1730,17 @@ int main()
 //    return 0;
 //}
 //
-int Strlen(char* arr)
-{
-    int b = 0;
-    while (arr[b] != '\0')
-    {
-
-        b++;
-    }
-    return b - 0;
-
-}
+//int Strlen(char* arr)
+//{
+//    int b = 0;
+//    while (arr[b] != '\0')
+//    {
+//
+//        b++;
+//    }
+//    return b - 0;
+//
+//}
 //int main()
 //{
 //    char arr[] = "abcdefg";
@@ -1749,29 +1751,502 @@ int Strlen(char* arr)
 //    }
 //    return 0;
 //}
+//int main()
+//{
+//    int k = 0;
+//    while (scanf("%d", &k) != EOF)
+//    {
+//        char arr[] = "abcdef";
+//        int a = Strlen(arr);
+//        for (int i = 0; i < k; i++)
+//        {
+//            char c = arr[0];
+//            for (int j = 0; j < a - 1; j++)
+//            {
+//                arr[j] = arr[j + 1];
+//
+//            }
+//            arr[a - 1] = c;
+//        }
+//        for (int i = 0; i < a; i++)
+//        {
+//            printf("%c", arr[i]);
+//        }
+//        printf("\n");
+//    }
+//
+//    return 0;
+//}
+
+void Print_arr(int arr[], int sz)
+{
+    for (int i = 0; i < sz; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+}
+
+//void sort(int arr[], int s)
+//{
+//    for (int i = 0; i < s-1; i++)
+//    {
+//        for (int j = 0; j < s - i - 1; j++)
+//        {
+//            
+//            if (arr[j] > arr[j + 1])
+//            {
+//                int num = arr[j];
+//                arr[j ] = arr[j+1];
+//                arr[j+1] = num;
+//            }
+//        }
+//        
+//    }
+//}
+//
+//int main()
+//{
+//    int arr[10] = { 3,4,23,67,12,54,85,23,54,12 };
+//    int sz = sizeof(arr) / sizeof(arr[0]);
+//    sort(arr,sz);
+//    Print_arr(arr, sz);
+//冒泡序列
+
+//void cam(const void* e1, const void* e2)
+//{
+//    return *(int *)e1 - *(int*)e2;
+//}
+//
+//
+//int main()
+//{
+//    int arr[10] = { 3,4,23,67,12,54,85,23,54,12 };
+//    int sz = sizeof(arr) / sizeof(arr[0]);
+//    qsort(arr, sz, sizeof(arr[0]), cam);
+//    Print_arr(arr, sz);
+//    return 0;
+//}
+
+//void swap(int* pi, int* pj)
+//{
+//    int tem = *pi;
+//    *pi = *pj;
+//    *pi = tem;
+//}
+//
+//
+//int main()
+//{
+//
+//    int a = 10;
+//    int b = 20;
+//    int* p1 = &a;
+//    int* p2 = &b;
+//    swap(p1, p2);
+//    printf("%p %p\n", &a, p1);
+//    printf("%p %p\n", &b, p2);
+//
+//}
+
+
+//void print_brr(int* arr, int sz)
+//{
+//    for (int i = 0; i < sz; i++)
+//    {
+//        printf("%d ", *(arr + i));
+//    }
+//}
+//void sort1(int arr[], int sz)
+//{
+//    for (int i = sz-1; i >0; i--)
+//    {
+//        for (int j = sz - 1; j >0; j--)
+//        {
+//            int tem = arr[j - 1];//4
+//            if (arr[j] % 2 != 0)
+//            {
+//                arr[j - 1] = arr[j];
+//
+//                arr[j] = tem;
+//            }
+//        }
+//    }
+//    
+//}
+//
+//int main()
+//{
+//    int arr[10] = { 3,4,23,67,12,54,85,23,54,12 };
+//    int sz = sizeof(arr) / sizeof(arr[0]);
+//    sort1(arr, sz);
+//    Print_arr(arr, sz);
+//}
+
+//int Left_revolve(char arr[], char brr[], int sz)
+//{
+//    int judge = 0;
+//    for (int i = 0; i < sz ; i++)
+//    {
+//        char ch = arr[0];
+//        for (int j = 0; j < sz - 1; j++)
+//        {
+//            arr[j] = arr[j + 1];
+//
+//        }
+//        arr[sz - 1] = ch;
+//        judge = strcmp(arr, brr);
+//        if (judge == 1)
+//        {
+//            return 1;
+//            break;
+//        }
+//
+//    }
+//    if (judge == 0)
+//    {
+//        return 0;
+//    }
+//}
+//
+//int main()
+//{
+//    char arr[] = "abcdefg";
+//    char brr[] = "bcdefga";
+//    int sz = sizeof(arr) / sizeof(arr[0]);
+//    int ret = Left_revolve(arr, brr, sz);
+//    printf("%d", ret);
+//
+//}
+//int main()
+//{
+//    int k = 0;
+//    int i, j;
+//    int Yang[10][10] = { 0 };
+//    while (scanf("%d", &k) != EOF)
+//    {
+//        for (i = 0; i < k; i++)
+//        {
+//            for (j = 0; j <= i; j++)
+//            {
+//                if (j == 0 || j == i)
+//                {
+//                    Yang[i][j] = 1;
+//                }
+//
+//            }
+//
+//
+//        }
+//
+//        for ( i = 2; i < k; i++)
+//        {
+//            for ( j = 1; j <= i; j++)
+//            {
+//                Yang[i][j] = Yang[i - 1][j - 1] + Yang[i - 1][j];
+//            }
+//        }
+//        
+//        for ( i = 0; i < k; i++)
+//        {
+//            for ( j = 0; j <= k-i; j++)
+//            {
+//                printf(" ");
+//            }
+//            for ( j = 0; j <= i; j++)
+//            {
+//                printf("%2d", Yang[i][j]);
+//            }
+//            printf("\n");
+//
+//        }
+//
+//    }
+//    return 0;
+//}
+////int main()
+//{
+//    char arr[] = "abcdef";
+//    char brr[] = { 'a','b','c','d','e','f' };
+//    char* p = "abcdef";
+//    printf("%zu\n", strlen(p));
+//    printf("%zu\n", sizeof(p));
+//    printf("%zu\n", strlen(arr));
+//    printf("%zu\n", strlen(brr));
+//    printf("%zu\n", sizeof(arr));
+//    printf("%zu\n", sizeof(brr));
+//    return 0;
+//}
+//int main()
+//{
+//    int a = 1; int b = 1; int d = 1;
+//    int c = 0;
+//    printf("A说：不是我。\nB说：是CC说：是D。\nD说：C在胡说。\n已知3个人说了真话，1个人说的是假话。\n");
+//    int judge[4] = { a,b,c,d };
+//    for (int i = 0; i < 4; i++)
+//    {
+//        if (!judge[i])
+//        {
+//            if(judge[i]==0)
+//            printf("c是凶手");
+//        }
+//    }
+//
+//    return 0;
+//}
+//void Find_math(int arr[][5], int k,int i,int j)
+//{
+//    int a = 0;
+//    int b = j - 1;
+//    while (a < i && j>=0)
+//    {
+//        if (k<arr[0][0] || k>arr[i - 1][j - 1])
+//        {
+//            printf("没有找到！\n");
+//            break;
+//        }
+//        else
+//        {
+//            if (arr[a][b] > k)
+//            {
+//                b -= 1;
+//            }
+//            if (arr[a][b] < k)
+//            {
+//                a += 1;
+//            }
+//            else
+//            {
+//                printf("找到了！\n");
+//                break;
+//            }
+//        }
+//    }
+//}
+//
+//int main()
+//{
+//    int i = 3;
+//    int j = 5;
+//    int arr[3][5] = { {1,2,3,4,5},{2,3,4,5,6},{3,4,5,6,7} };
+//    int k = 0;
+//    while (scanf("%d", &k) != EOF)
+//    {
+//        Find_math(arr, k,i,j);
+//    }
+//
+//    return 0;
+//
+//}
+//int findnum(int a[][3], int x, int y, int f) //第一个参数的类型需要调整
+//{
+//    int i = 0, j = y - 1; //从右上角开始遍历
+//    while (j >= 0 && i < x)
+//    {
+//        if (a[i][j] < f) //比我大就向下
+//        {
+//            i++;
+//        }
+//        else if (a[i][j] > f) //比我小就向左
+//        {
+//            j--;
+//        }
+//        else
+//        {
+//            return 1;
+//        }
+//    }
+//    return 0;
+//}
+//
+//int main()
+//{
+//    int a[][3] = { {1, 3, 5},
+//                  {3, 5, 7},
+//                  {5, 7, 9} }; //一个示例
+//    int k = 0;
+//    while (scanf("%d", &k) != EOF)
+//    {
+//        if (findnum(a, 3, 3, k))
+//        {
+//            printf("It has been found!\n");
+//        }
+//        else
+//        {
+//            printf("It hasn't been found!\n");
+//        }
+//    }
+//    return 0;
+//}
+//int main()
+//{
+//    int a, b;
+//    while (scanf("%d %d", &a, &b) != EOF)
+//    {
+//        if (a % 400 == 0 || a % 100 != 0 && a % 4 == 0)
+//        {
+//            switch (b)
+//            {
+//            case 2:
+//            {
+//                printf("29\n");
+//                break;
+//            }
+//            case 1:
+//            case 3:
+//            case 5:
+//            case 7:
+//            case 8:
+//            case 10:
+//            case 12:
+//            {
+//                printf("31\n");
+//                break;
+//            }
+//            case 4:
+//            case 6:
+//            case 9:
+//            case 11:
+//            {
+//                printf("30\n");
+//                break;
+//            }
+//            }
+//        }
+//        else
+//        {
+//            switch (b)
+//            {
+//            case 2:
+//            {
+//                printf("28\n");
+//                break;
+//            }
+//            case 1:
+//            case 3:
+//            case 5:
+//            case 7:
+//            case 8:
+//            case 10:
+//            case 12:
+//            {
+//                printf("31\n");
+//                break;
+//            }
+//            case 4:
+//            case 6:
+//            case 9:
+//            case 11:
+//            {
+//                printf("30\n");
+//                break;
+//            }
+//            }
+//        }
+//      
+//    }
+//    return 0;
+//}
+
+//int main()
+//{
+//    int year, month;
+//    while (scanf("%d %d", &year, &month) != EOF)
+//    {
+//        switch (month)
+//        {
+//        case 1:
+//        case 3:
+//        case 5:
+//        case 7:
+//        case 8:
+//        case 10:
+//        case 12:
+//            printf("31\n");
+//            break;
+//        case 4:
+//        case 6:
+//        case 9:
+//        case 11:
+//            printf("30\n");
+//            break;
+//        case 2:
+//        {
+//            if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))
+//                printf("29\n");
+//            else
+//                printf("28\n");
+//        }
+//        }
+//    }
+//}
+//int Find_single(int arr[], int sz)
+//{
+//    int ret = 0;
+//    for (int i = 0; i < sz; i++)
+//    {
+//        ret ^= arr[i];
+//
+//    }
+//
+//}
+//
+//
+//int main()
+//{
+//    int arr[10] = { 1,2,3,4,1,2,3,4,5,6 };
+//    int sz = sizeof(arr) / sizeof(arr[0]);
+//    Find_single(arr, sz);
+//}
+
+int jia(int x, int y)
+{
+    return x + y;
+}
+
+int jian(int x, int y)
+{
+    return x - y;
+}
+
+int cheng(int x, int y)
+{
+    return x * y;
+}
+
+int chu(int x, int y)
+{
+    return x / y;
+}
+
+
 int main()
 {
-    int k = 0;
-    while (scanf("%d", &k) != EOF)
+    int x = 0;
+    int(* arr[5])(int,int) = {0,jia,jian,cheng,chu};
+    int ret = 0;
+    printf("0,退出\n请选择\n1,加法\n2,减法\n3,乘法\n4,除法\n");
+    while (scanf("%d", &x) != EOF)
     {
-        char arr[] = "abcdef";
-        int a = Strlen(arr);
-        for (int i = 0; i < k; i++)
+        
+        if (x >= 1 && x <= 4)
         {
-            char c = arr[0];
-            for (int j = 0; j < a - 1; j++)
-            {
-                arr[j] = arr[j + 1];
-
-            }
-            arr[a - 1] = c;
+            printf("请输入两个操作数");
+            int i = 0;
+            int j = 0;
+            scanf("%d%d", &i, &j);
+             ret = arr[x](i, j);
+             printf("%d\n", ret);
         }
-        for (int i = 0; i < a; i++)
+        else if (x == 0)
         {
-            printf("%c", arr[i]);
+            break;
         }
-        printf("\n");
+        else
+        {
+            printf("输入错误，请重新输入");
+        }
     }
 
     return 0;
+
 }
