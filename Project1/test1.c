@@ -1778,13 +1778,13 @@ int main()
 //    return 0;
 //}
 
-void Print_arr(int arr[], int sz)
-{
-    for (int i = 0; i < sz; i++)
-    {
-        printf("%d ", arr[i]);
-    }
-}
+//void Print_arr(int arr[], int sz)
+//{
+//    for (int i = 0; i < sz; i++)
+//    {
+//        printf("%d ", arr[i]);
+//    }
+//}
 
 //void sort(int arr[], int s)
 //{
@@ -2146,57 +2146,56 @@ void Print_arr(int arr[], int sz)
 //    }
 //    return 0;
 //}
+int main()
+{
+    int year, month;
+    while (scanf("%d %d", &year, &month) != EOF)
+    {
+        switch (month)
+        {
+        case 1:
+        case 3:
+        case 5:
+        case 7:
+        case 8:
+        case 10:
+        case 12:
+            printf("31\n");
+            break;
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            printf("30\n");
+            break;
+        case 2:
+        {
+            if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))
+                printf("29\n");
+            else
+                printf("28\n");
+        }
+        }
+    }
+}
+int Find_single(int arr[], int sz)
+{
+    int ret = 0;
+    for (int i = 0; i < sz; i++)
+    {
+        ret ^= arr[i];
 
-//int main()
-//{
-//    int year, month;
-//    while (scanf("%d %d", &year, &month) != EOF)
-//    {
-//        switch (month)
-//        {
-//        case 1:
-//        case 3:
-//        case 5:
-//        case 7:
-//        case 8:
-//        case 10:
-//        case 12:
-//            printf("31\n");
-//            break;
-//        case 4:
-//        case 6:
-//        case 9:
-//        case 11:
-//            printf("30\n");
-//            break;
-//        case 2:
-//        {
-//            if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))
-//                printf("29\n");
-//            else
-//                printf("28\n");
-//        }
-//        }
-//    }
-//}
-//int Find_single(int arr[], int sz)
-//{
-//    int ret = 0;
-//    for (int i = 0; i < sz; i++)
-//    {
-//        ret ^= arr[i];
-//
-//    }
-//
-//}
-//
-//
-//int main()
-//{
-//    int arr[10] = { 1,2,3,4,1,2,3,4,5,6 };
-//    int sz = sizeof(arr) / sizeof(arr[0]);
-//    Find_single(arr, sz);
-//}
+    }
+
+}
+
+
+int main()
+{
+    int arr[10] = { 1,2,3,4,1,2,3,4,5,6 };
+    int sz = sizeof(arr) / sizeof(arr[0]);
+    Find_single(arr, sz);
+}
 
 int jia(int x, int y)
 {
@@ -2249,4 +2248,99 @@ int main()
 
     return 0;
 
+}
+int main()
+{
+    char i;
+    while (1)
+    {
+        i = getchar();
+        getchar();
+        printf("%d\n", i);
+    }
+    return 0;
+}
+
+
+int comp_int(const void* s1, const void* s2)
+{
+    return *(int*)s1 - *(int*)s2;
+}
+
+
+int comp_char(const void* s1, const void* s2)
+{
+    return strcmp((char*)s1, (char*)s2);
+}
+
+Swap(char* c1, char* c2, size_t ret1)
+{
+    for (int i = 0; i < ret1; i++)
+    {
+        char* tem = *c1;
+        *c1 = *c2;
+        *c2 = tem;
+        c1++;
+        c2++;
+    }
+}
+
+void Bubble_sort(void* base,size_t sz,size_t ret,int (*comp)(const void* s1,const void* s2))
+{
+    for (int i = 0; i < sz - 1; i++)
+    {
+        for (int j = 0; j < sz - i-1; j++)
+        {
+            if (comp((char*)base + j * ret, (char*)base + (j + 1) * ret) > 0)
+            {
+                Swap((char*)base + j * ret, (char*)base + (j + 1) * ret, ret);
+            }
+
+        }
+
+    }
+}
+
+void Print_arr(char arr[], int sz)
+{
+    for (int i = 0; i < sz; i++)
+    {
+        printf("%c  ", arr[i]);
+    }
+}
+
+void Print_brr(int brr[], int sz)
+{
+    for (int i = 0; i < sz; i++)
+    {
+        printf("%d  ", brr[i]);
+    }
+}
+
+void test1()
+{
+    int brr[10] = { 1,5,6,8,7,5,2,10,11,94 };
+    int ret = sizeof(brr[0]);
+    int sz = sizeof(brr) / sizeof(brr[0]);
+    Bubble_sort(brr, sz, ret, comp_int);
+    Print_brr(brr, sz);
+
+}
+
+void test2()
+{
+    char arr[10] = { "abdjnwiaod" };
+    int ret = sizeof(arr[0]);
+    int sz = sizeof(arr) / sizeof(arr[0]);
+    Bubble_sort(arr, sz, ret, comp_char);
+    Print_arr(arr, sz);
+}
+
+int main()
+{
+    test1();
+    printf("\n");
+    test2();
+    printf("\n");
+    return 0;
 }
