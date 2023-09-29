@@ -5,6 +5,7 @@
 #include<windows.h>
 #include<string.h>
 #include<math.h>
+#include<errno.h>
 #define I 20
 #define R 340
 
@@ -207,46 +208,46 @@
 //    return 0;
 //}
 
-void single_dog(int arr[], int len, int* ret1, int* ret2)
-{
-	int num = 0;
-	for (int i = 0; i < len; i++)
-	{
-		num ^= arr[i];
-	}
-	int lct = 0;
-	for (int i = 0; i < 32; i++)
-	{
-		if ((num & 1) == 1)
-		{
-			lct = i;
-			break;
-		}
-	}
-	for (int i = 0; i < len; i++)
-	{
-		if (arr[i] >> lct & 1)
-		{
-			*ret1 ^= arr[i];
-		}
-		else
-		{
-			*ret2 ^= arr[i];
-		}
-
-	}
-}
-int main()
-{
-	int ret1 = 0;
-	int ret2 = 0;
-	int arr[10] = { 1,2,3,4,1,2,3,4,5,6 };
-	int len = sizeof(arr) / sizeof(arr[0]);
-	single_dog(arr, len, &ret1, &ret2);
-	printf("单身狗是：%d %d\n", ret1, ret2);
-
-	return 0;
-}
+//void single_dog(int arr[], int len, int* ret1, int* ret2)
+//{
+//	int num = 0;
+//	for (int i = 0; i < len; i++)
+//	{
+//		num ^= arr[i];
+//	}
+//	int lct = 0;
+//	for (int i = 0; i < 32; i++)
+//	{
+//		if ((num & 1) == 1)
+//		{
+//			lct = i;
+//			break;
+//		}
+//	}
+//	for (int i = 0; i < len; i++)
+//	{
+//		if (arr[i] >> lct & 1)
+//		{
+//			*ret1 ^= arr[i];
+//		}
+//		else
+//		{
+//			*ret2 ^= arr[i];
+//		}
+//
+//	}
+//}
+//int main()
+//{
+//	int ret1 = 0;
+//	int ret2 = 0;
+//	int arr[10] = { 1,2,3,4,1,2,3,4,5,6 };
+//	int len = sizeof(arr) / sizeof(arr[0]);
+//	single_dog(arr, len, &ret1, &ret2);
+//	printf("单身狗是：%d %d\n", ret1, ret2);
+//
+//	return 0;
+//}
 
     /*int main()
     {
@@ -355,3 +356,245 @@ int main()
 //}
 //
 
+//int main()
+//{
+//   
+//    int a = 2, b;
+//    if (a >= 0)
+//    {
+//        if (a > 0)
+//        {
+//            b = 1;
+//
+//            if (a == 0)
+//            {
+//                b = 0;
+//            }
+//        }
+//        else
+//        {
+//
+//            b = -1;
+//        }
+//
+//    }
+//
+//    printf("%d", b);
+//    return 0;
+//
+//
+//}
+
+
+//int main()
+//{
+//    char *arr = "12345.67";
+//    int ret = atoi(arr);
+//    printf("%d\n", ret);
+//    return 0;
+//}
+
+
+//union giftlift
+//{
+//    struct shirt
+//    {
+//        int money;
+//        int num;
+//
+//    }s1;
+//
+//    struct RXT
+//    {
+//        int num;
+//        int money;
+//    }s2;
+//
+//}item;
+//
+//
+//
+//
+//
+//  int main()
+//{
+//
+//      printf("%d", item.s1.num);
+//
+//    return 0;
+//}
+/*int main()
+{
+   const  FILE * cp = fopen("Project2.vcxproj", "r");
+
+    if (cp == NULL)
+    {
+        perror(fopen);
+        return 1;
+    }
+    else
+    {
+        printf("%s", strerror(errno));
+    }
+    return 0;
+
+}*/
+
+
+//int main()
+//{
+//
+//    int a = 0, b = 0;
+//
+//    scanf("%d%d", &a, &b);
+//
+//    printf("%d %d", a, b);
+//
+//    return 0;
+//
+//
+//}
+
+//#define GETMAX(type) \
+//type type##MAX(type x,type y)\
+//{\
+//return x > y ? x : y;\
+//}
+//
+//GETMAX(float);
+//
+//int main()
+//{
+//    float sum = 0;
+//    sum = floatMAX(3.14, 5.24);
+//
+//    printf("%f", sum);
+//
+//}
+
+//int GetMax(int a,int b,int c)
+//{
+//
+//    int num1, num2, ret;
+//    num1 = a > b ? a : b;
+//    num2 = b > c ? b : c;
+//    ret = num1 > num2 ? num1 : num2;
+//    return ret;
+//
+//}
+//
+//
+//int main()
+//{
+//   /* printf("Guangdong University of Technology\nFacaulty of Computers\nGuangzhou & Jieyang");*/
+//
+//    int a, b, c;
+//    while (scanf("%d%d%d", &a, &b, &c) != EOF)
+//    {
+//        int num = GetMax(a,b,c);
+//        printf("%d", num);
+//        
+//    }
+//    
+//    return 0;
+//}
+
+//int main()
+//{  // Add your code here
+//
+//    float a = 1.234;
+//    float b = 23.456;
+//    float c, d;
+//    c = a + b;
+//    d = a - b;
+//
+//    printf("%f+%f=%f\n", a, b, c);  // 打印a+b值
+//    printf("%f-%f=%f\n", a, b, d);  // 打印a-b值
+//}
+//int main()
+//{
+//    int a1, a2;
+//    float b, c;
+//    // Add your code here
+//    b = 34.567;
+//    c = 56.789;
+//    a1 = b * c;
+//    (int)b;
+//    (int)c;
+//    a2 = b * c;
+//
+//
+//    printf("a1=%d\n", a1);
+//    printf("a2=%d\n", a2);
+//}
+
+//int main()
+//{  // Add your code here
+//
+//    int a = 0;
+//    int b = 0;
+//    int c = 0;
+//    b = -20;
+//    c = a > b ? b * b : c;
+//    printf("c=%d\n", c);
+//}
+
+//int main()
+//{
+//    int a, b, c;
+//    int d, e, f;
+//    scanf("%d,%d,%d", &a, &b, &c);
+//    d = a && b;
+//    e = a || c;
+//    f = a && c;
+//    //add your code here
+//
+//    fprintf(stdout, "\n你的结果：\n");
+//    printf("%d && %d = %d\n", a, b, d);
+//    printf("%d || %d = %d\n", a, c, e);
+//    printf("%d && %d = %d\n", a, c, f);
+//}
+//int main()
+//{  //add your code here
+//    int a, b,num1,num2;
+//    while (scanf("%d", &a) != EOF)
+//    {
+//        num1 = a % 10;//拆出a的个位
+//        num2 = a / 10 % 10;//拆出a的十位
+//        a = a - (num1 + num2 * 10) + (num1 * 10 + num2);//
+//        printf("a=%d\n", a);
+//    }
+//    return 0;
+//}
+
+int main() 
+//    int num;
+//    printf("请输入一个三位数整数：");
+//    scanf("%d", &num);
+//
+//    // 取出百位、十位和个位数字
+//    int hundred = num / 100;
+//    int ten = (num % 100) / 10;
+//    int unit = num % 10;
+//
+//    // 将十位循环向右移动一位
+//    int newNum = hundred * 10 + unit * 100 + ten;
+//
+//    printf("移动后的数为：%d\n", newNum);
+//    return 0;
+//}
+
+{   // add your code here
+    int arr[] = { 0 };
+    int num1, num2, num3, num4, num5, num6;
+    for (int i = 0; i < 2; i++)
+    {
+        num1 = a % 10;
+        num2 = a / 10 % 10;
+        arr[i] = num1 + num2 * 10;
+
+    }
+
+    c = arr[1] * 100 + arr[1];
+    printf("a=%d,b=%d,c=%d\n", a, b, c);
+}
