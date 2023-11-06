@@ -80,12 +80,16 @@ void Tailcontact(Seq* pcon)//完成
 		scanf("%s", info.Tel);
 		IseSeqDate(pcon, info, pcon->size);
 		printf("添加成功！\n");
-		printf("请继续添加！\n");
 		flag--;
+		if (flag == 0)
+		{
+			printf("\n");
+			printf("添加完成");
+			printf("\n");
+			break;
+		}
+		printf("请继续添加！\n");
 	}
-	printf("\n");
-	printf("添加完毕！\n");
-	printf("\n");
 }
 
 
@@ -177,12 +181,13 @@ void Revcontact(Seq* pcon)
 	char name[NameMax];
 	scanf("%s", name);
 	int Fresult = Findcontact(pcon, name);
+	printf("%d", Fresult);
 	if (Fresult < 0)
 	{
 		printf("没找到\n");
 		return;
 	}
-	Isecontact(pcon, Fresult);
+	RevSeqDate(pcon, Fresult);
 	printf("修改成功！\n");
 	printf("\n");
 }

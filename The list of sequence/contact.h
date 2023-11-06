@@ -43,6 +43,10 @@ void ShowAllcontact(Seq* pcon);
 
 void Showcontact(Seq* pcon);
 
+//修改特定人员
+
+void RevSeqDate(Seq* pcon, int pos);
+
 
 
 

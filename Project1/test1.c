@@ -1195,7 +1195,7 @@ int main()
 //    return 1;
 //}
 //
-//int start,end= 0;
+////int start,end= 0;
 //int main()
 //{
 //    while (scanf("%d%d", &start,&end) != EOF)
@@ -1209,7 +1209,7 @@ int main()
 //        }
 //    }
 //    return 0;
-//}//求素数
+/*}*///求素数
 //int main()
 //{
 //    int arr[5];
@@ -3554,33 +3554,105 @@ int main()
 //}
 //
 
-float func(float eps)
-{  // Add your code here
-    float pi = 1;
-    float sum = 1;
-    float i = 1;
-    float n = 1;
-    float j = 1;
-    while (1)
+//float func(float eps)
+//{  // Add your code here
+//    float pi = 1;
+//    float sum = 1;
+//    float i = 1;
+//    float n = 1;
+//    float j = 1;
+//    while (1)
+//    {
+//        n *= j;//创建阶乘n//1
+//        j++;//进行阶乘运算
+//        sum = i * (i + 2);//迭代1+(i+2);//3
+//        i += 2;///i加2运算
+//        if ((n / sum) < eps)
+//        {
+//            pi += (n / sum);
+//            return pi * 2;
+//        }
+//        pi += (n / sum);
+//    }
+//    return pi * 2;
+//}
+//int main()
+//{
+//
+//    float eps = 0.003;
+//    float pi = func(eps);
+//    printf("%f", pi);
+//}
+//
+
+
+//void StatCharCount(char str[])
+//{
+//
+//    int num1 = 0;
+//    int num2 = 0;
+//    int num3 = 0;
+//    int num4 = 0;
+//    int r = strlen(str);
+//    for (int a = 0; a < r; a++)
+//    {
+//
+//        if (isdigit(str[a]))
+//        {
+//            num1++;
+//        }
+//        else if (isalpha(str[a]))
+//        {
+//            num2++;
+//        }
+//        else if (isblank(str[a]))
+//        {
+//            num3++;
+//        }
+//        else
+//        {
+//            num4++;
+//        }
+//    }
+//    printf("数字：%d，字母：%d，空格：%d，其他：%d", num1, num2, num3, num4);
+//
+//}//输入一个数组，并判断其中数字，字母，空格和其他数量
+//
+//
+//
+//int main()
+//{
+//    char str[100];
+//    gets(str);
+//    StatCharCount(str);
+//    return 0;
+//}
+
+
+void Bubble_Sort(int arr[], int sz)
+{
+    int Tem = 0;
+    for (int i = 0; i < sz - 1; i++)
     {
-        n *= j;//创建阶乘n//1
-        j++;//进行阶乘运算
-        sum = i * (i + 2);//迭代1+(i+2);//3
-        i += 2;///i加2运算
-        if ((n / sum) < eps)
+        for (int j = 0; j < sz - i - 1; j++)
         {
-            pi += (n / sum);
-            return pi * 2;
+            if (arr[j] > arr[j + 1])
+            {
+                Tem = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = Tem;
+
+            }
         }
-        pi += (n / sum);
     }
-    return pi * 2;
+
 }
+
 int main()
 {
-
-    float eps = 0.003;
-    float pi = func(eps);
-    printf("%f", pi);
+    int arr[5] = {10,5,7,4,8};
+    Bubble_Sort(arr, 5);
+    for(int i=0;i<5;i++)
+    printf("%d ", arr[i]);
+    return 0;
 }
-

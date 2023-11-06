@@ -68,7 +68,7 @@ void EtdSeqList(Seq* ps)
 }
 
 
-void IseSeqDate(Seq* ps, Datetype X,size_t pos)
+void IseSeqDate(Seq* ps, Datetype X,size_t pos)//任意插
 {
 	EtdSeqList(ps);
 	for (int i = ps->size; i > pos; i--)//
@@ -88,4 +88,21 @@ void DelSeqDate(Seq* ps,int pos)
 		ps->Psum[i] = ps->Psum[i + 1];
 	}
 	ps->size--;
+}
+
+void RevSeqDate(Seq* pcon,int pos)
+{
+	printf("请输入新人员信息\n");
+	printf("人员姓名\n");
+	scanf("%s", pcon->Psum[pos].Name);
+	printf("人员编号\n");
+	scanf("%s", pcon->Psum[pos].Num);
+	printf("人员性别\n");
+	scanf("%s", pcon->Psum[pos].Sex);
+	printf("人员年龄\n");
+	scanf("%d", &pcon->Psum[pos].Old);
+	printf("人员家庭地址\n");
+	scanf("%s", pcon->Psum[pos].Addr);
+	printf("人员手机号码\n");
+	scanf("%s", pcon->Psum[pos].Tel);
 }
