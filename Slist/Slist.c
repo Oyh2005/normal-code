@@ -2,63 +2,23 @@
 #include"Slist.h"
 #include"Slistinr.h"
 
+void test()
+{
+	Slnode* Sl = NULL;//先定义一个链表结点的指针变量，并初始化为空
+	SlheadPush(&Sl);
+	SlAllPrint(Sl);
+	SlrevStu(&Sl);
+	SlAllPrint(Sl);
+}
+
+
 int main()
 {
-	Slnode* Sl=NULL;
-	int Judge=0;
-	system("title 学生管理系统");
-	do
-	{
-		muse();
-		scanf("%d", &Judge);
-		switch (Judge)
-		{
-		case 1:
-		{
-			SljudgePush(&Sl);
-			break;
-		}
-		case 2:
-		{
-			SljudgePop(&Sl);
-			break;
-		}
-		case 3:
-		{
-			SlFindpriStu(Sl);
-			break;
-		}
-		case 4:
-		{
-			SlrevStu(&Sl);
-			break;
-		}
-		case 5:
-		{
-			SlAllPrint(Sl);
-			break;
-		}
-		case 6:
-		{
-			Sl=revSl(&Sl);
-		}
-
-		case 0:
-		{
-
-			break;
-		}
-		default:
-		{
-			printf("非法输入");
-			break;
-		}
-
-		}
-		
-	} while (Judge);
-
-	while (1);
+	test();
 	
+	
+
+
+
 	return 0;
 }

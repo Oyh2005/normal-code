@@ -11,8 +11,6 @@ void SljudgePush(Slnode** pSl);//选择插入方式，头插还是尾插
 
 void SljudgePop(Slnode** pSl);//选择删除方式，头插还是尾插还是任意删
 
-
-
 //API---------------------------------------------插口//
 
 void SlheadPush(Slnode** pSl);//插入新学生信息（头插）
@@ -46,6 +44,3 @@ int SlFindStu(char name[], Slnode* Sl);//寻找学生
 void SlSigPrint(Slnode* pSl);//打印该学生信息
 
 void SlheadarbPush(Slnode** pSl, char name[]);//任意头插
-
-
-

@@ -12,41 +12,17 @@
 #define SEX_MAX 6//性别
 
 typedef struct Students Datetype;//将学生结构体重命名
-
-typedef struct grades//成绩结构体
+struct Students//学生结构体
 {
-	int china;
-	int math;
-	int eng;
-	int phy;
-	int che;
-	int bio;
-	int his;
-	int geo;
-	int pol;
+	char name[NAME_MAX];//姓名
+	char sex[SEX_MAX];//性别
+	long long num;//学号
 };
 
-typedef struct Students//学生结构体
+typedef struct SlistNode//节点
 {
-	char name[NAME_MAX];
-	char sex[NAME_MAX];
-	long long num;
-	struct grades stugra;
-};
+	Datetype* Stu;//数据域
 
-
-
-typedef struct Slist Slnode;//将链表节点结构重命名
-
-typedef struct Slist//节点
-{
-	Datetype* Stu;
-
-	Slnode* next;
-};
-
-
-
-
-
+	struct SlistNode* next;//指针域
+}Slnode;//将链表节点结构重命名
 

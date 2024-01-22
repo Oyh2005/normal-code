@@ -1,7 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 #include"Slist.h"
 #include"Slistinr.h"
-char name[NAME_MAX];
+
 void muse()
 {
 	system("title 学生管理系统");
@@ -112,7 +112,7 @@ void SljudgePop(Slnode** pSl)
 	int flag = 3;
 end:
 	printf("请选择头删还，尾插还是任意删\n");
-	printf("0,退出\n1,头插\n2,尾插\n3,任意删\n");
+	printf("0,退出\n1,头删\n2,尾删\n3,任意删\n");
 	scanf("%d", &judge);
 	switch (judge)
 	{
@@ -205,6 +205,7 @@ void SlheadarbPush(Slnode **pSl,char name[])//任意头插
 
 void SlheadPush(Slnode** pSl)//普通头插
 {
+	assert(pSl);
 	Slnode* Node = Slbuy();
 	if (*pSl == NULL)
 	{
@@ -219,34 +220,36 @@ void SlheadPush(Slnode** pSl)//普通头插
 
 void SlbackPush(Slnode** pSl)
 {
-	
-	Slnode* Node = Slbuy();
+	assert(pSl);
+	Slnode* Node = Slbuy();//创建新节点
 	if (*pSl == NULL)
 	{
 		*pSl = Node;
 		return;
 	}
-	Slnode* Nnode = *pSl;
-
-	while (Nnode->next!=NULL)
+	Slnode* pcur = *pSl;//创建一个临时指针变量并设置为传进来的指针解引用后的地址
+	while (pcur->next!=NULL)//遍历整个链表，找尾
 	{
-		Nnode = Nnode->next;
+		pcur = pcur->next;
 	}
 
-	Nnode->next = Node;
+	pcur->next = Node;//找到尾后将尾的next指向新的node即可
 	printf("插入成功\n");
 	
 }
 
 
-void SlPophead(Slnode** pSl)
+void SlPophead(Slnode** pSl)//头删
 {
-	assert(pSl);
-	assert(*pSl);
-	Slnode* pcur = *pSl;
-	*pSl = (*pSl)->next;
-	free(pcur);
-	pcur = NULL;
+	assert(pSl);//断言，因为pSl是不可能为空的
+	if (*pSl == NULL)//如果pSl解引用后为空则说明原链表无数据，则无法删除
+	{
+		printf("当前无数据，无法删除\n");
+		return;
+	}
+	Slnode* Tem = *pSl;//保存此时的头
+	*pSl = (*pSl)->next;//将原头的next指向原头的下一个结点
+	free(Tem);//释放掉原头的内存，避免内存泄露
 	printf("删除成功！\n");
 }
 
@@ -254,17 +257,27 @@ void SlPophead(Slnode** pSl)
 void SlPopback(Slnode** pSl)
 {
 	assert(pSl);
-	assert(*pSl);
-	Slnode* mda = NULL;
-	Slnode* mpSl = *pSl;
-	while (mpSl->next)
+	if (*pSl == NULL)
 	{
-		mda = mpSl;
+		printf("当前无数据，无法删除\n");
+		return;
+	}
+	if ((*pSl)->next == NULL)//只有一个节点
+	{
+		Slnode* pre = *pSl;//用于保存尾结点的前一个结点
+		*pSl = (*pSl)->next;
+		free(pre);
+		return;
+	}
+	Slnode* pre = NULL;//用于保存尾结点的前一个结点
+	Slnode* mpSl = *pSl;//寻找尾结点
+	while (mpSl->next)//循环结束后，mpSl则为尾结点，pre则为尾节点前一个
+	{
+		pre = mpSl;
 		mpSl = mpSl->next;
 	}
-	mda->next = mpSl->next;
+	pre->next = mpSl->next;
 	free(mpSl);
-	mpSl = NULL;
 	printf("删除成功！\n");
 }
 
@@ -325,18 +338,33 @@ void SlarbPop(Slnode** pSl, char name[])
 
 void SlrevStu(Slnode** pSl)
 {
-	if (pSl == NULL|| (*pSl == NULL))
+	assert(pSl);//断言判空
+	if (*pSl == NULL)//判断链表中数据不为空
 	{
-		printf("当前无数据，，无法修改\n");
+		printf("当前无数据，无法更改\n");
 		return;
 	}
-	printf("请输入要修改的学生姓名\n");
-	scanf("%s", name);
-	SlarbPush(pSl,name);
-	SlarbPop(pSl,name);
-	printf("修改成功\n");
+	printf("请输入要修改的人的人名\n");
+	char name[NAME_MAX];
+	scanf("%s", name);//还是一样，我们规定使用人名进行查找，也可以用别的，根据情况更换判断条件
+	Slnode* Tem = *pSl;//定义一个指针变量，初始化其为*pSl的地址
+	while (Tem)//使用它进行链表的遍历
+	{
+		if (!strcmp(name, (Tem)->Stu->name))//通过strcmp函数进行字符串的比对，找到对应的人
+		{
+			printf("请输入新的名字：\n");
+			scanf("%s", Tem->Stu->name);
+			printf("请输入新的性别：\n");
+			scanf("%s", Tem->Stu->sex);
+			printf("请输入新的学号：\n");
+			scanf("%d", &Tem->Stu->num);
+			printf("修改完成\n");
+			return;
+		}
+		Tem = Tem->next;
+	}
+	printf("未找到该人员！\n");
 }
-
 
 void SlAllPrint(Slnode* pSl)
 {
@@ -351,15 +379,6 @@ void SlAllPrint(Slnode* pSl)
 		printf("名字：%s\n", pmda->Stu->name);
 		printf("性别：%s\n", pmda->Stu->sex);
 		printf("学号：%d\n", pmda->Stu->num);
-		printf("语文成绩：%d->\n", pmda->Stu->stugra.china);
-		printf("数学成绩：%d->\n", pmda->Stu->stugra.math);
-		printf("英语成绩：%d->\n", pmda->Stu->stugra.eng);
-		printf("物理成绩：%d->\n", pmda->Stu->stugra.phy);
-		printf("化学成绩：%d->\n", pmda->Stu->stugra.che);
-		printf("生物成绩：%d->\n", pmda->Stu->stugra.bio);
-		printf("历史成绩：%d->\n", pmda->Stu->stugra.his);
-		printf("政治成绩：%d->\n", pmda->Stu->stugra.pol);
-		printf("地理成绩：%d->\n", pmda->Stu->stugra.geo);
 		pmda = pmda->next;
 	}
 	printf("NULL\n");
@@ -368,20 +387,26 @@ void SlAllPrint(Slnode* pSl)
 
 void SlFindpriStu(Slnode* Sl)
 {
-	printf("请输入要查找的学生姓名\n");
-	scanf("%s", name);
-	Slnode* Tem = Sl;
-	while (Tem)
+	if (Sl == NULL)
 	{
-		if (!strcmp(name, &Sl->Stu->name))
+		printf("当前无数据，无法查找\n");
+		return;
+	}
+	printf("请输入要查找的学生姓名\n");
+	char name[NAME_MAX];
+	scanf("%s", name);//我们规定使用人名进行查找，也可以用别的，根据情况更换判断条件
+	Slnode* Tem = Sl;//定义一个指针变量，初始化其为Sl的地址
+	while (Tem)//使用它进行链表的遍历
+	{
+		if (!strcmp(name, &Sl->Stu->name))//通过strcmp函数进行字符串的比对
 		{
 			printf("已找到该学生信息\n");
-			SlSigPrint(Sl);
+			SlSigPrint(Sl);//找到该学生后，将其数据信息打印出来
 			return;
 		}
 		Tem = Tem->next;
 	}
-	printf("未找到该学生信息！\n");
+	printf("未找到该学生信息！\n");//若遍历整个链表后还没找到目标，则找不到，则打印未找到
 }
 
 
@@ -428,34 +453,7 @@ Datetype* SetStuifm()
 	scanf("%s", Stu->sex);
 	printf("请输入学生学号\n");
 	scanf("%d", &Stu->num);
-	printf("请输入学生各科成绩\n");
-	printf("语文\n");
-	scanf("%d", &Stu->stugra.china);
-	printf("\n");
-	printf("数学\n");
-	scanf("%d", &Stu->stugra.math);
-	printf("\n");
-	printf("英语\n");
-	scanf("%d", &Stu->stugra.eng);
-	printf("\n");
-	printf("物理\n");
-	scanf("%d", &Stu->stugra.phy);
-	printf("\n");
-	printf("化学\n");
-	scanf("%d", &Stu->stugra.che);
-	printf("\n");
-	printf("生物\n");
-	scanf("%d", &Stu->stugra.bio);
-	printf("\n");
-	printf("历史\n");
-	scanf("%d", &Stu->stugra.his);
-	printf("\n");
-	printf("政治\n");
-	scanf("%d", &Stu->stugra.pol);
-	printf("\n");
-	printf("地理\n");
-	scanf("%d", &Stu->stugra.geo);
-
+	
 	printf("\n");
 	printf("录入完毕!\n");
 	printf("\n");
@@ -486,13 +484,5 @@ void SlSigPrint(Slnode* pSl)
 	printf("名字：%s\n", pmda->Stu->name);
 	printf("性别：%s\n", pmda->Stu->sex);
 	printf("学号：%d\n", pmda->Stu->num);
-	printf("语文成绩：%d->\n", pmda->Stu->stugra.china);
-	printf("数学成绩：%d->\n", pmda->Stu->stugra.math);
-	printf("英语成绩：%d->\n", pmda->Stu->stugra.eng);
-	printf("物理成绩：%d->\n", pmda->Stu->stugra.phy);
-	printf("化学成绩：%d->\n", pmda->Stu->stugra.che);
-	printf("生物成绩：%d->\n", pmda->Stu->stugra.bio);
-	printf("历史成绩：%d->\n", pmda->Stu->stugra.his);
-	printf("政治成绩：%d->\n", pmda->Stu->stugra.pol);
-	printf("地理成绩：%d->\n", pmda->Stu->stugra.geo);
+	
 }
